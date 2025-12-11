@@ -1,0 +1,509 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__AdminCannotAssignSelf",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__AlreadyOwner",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__AlreadyPaid",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__DirectETHNotAllowed",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "expected",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "received",
+        "type": "uint256"
+      }
+    ],
+    "name": "SupplyChain__IncorrectPayment",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__InvalidFunctionCall",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__InvalidRole",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__InvalidTransporter",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__NotTheRecipient",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__OnlyAdmin",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__OnlyFarmerOrProcessor",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__OnlyOwnerCanGive",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__OriginalOwnerCannotPayForTheirShipment",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__OwnerCannotBeRecipient",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__ParticipantNotAllowed",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__PriceCannotBeZero",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__ReceiverNotAllowed",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__ShipmentNotExist",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__TransporterCannotBeReceiver",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__TransporterCannotPay",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__WithdrawalAmountCannotBeZero",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__WithdrawalFailed",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "SupplyChain__ZeroAddressNotAllowed",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "Participant",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "enum SupplyChain.SupplyChainRole",
+        "name": "Role",
+        "type": "uint8"
+      }
+    ],
+    "name": "ParticipantAssignedRole",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "ShipmentId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "Transporter",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "Recipient",
+        "type": "address"
+      }
+    ],
+    "name": "ShipmentInTransit",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "ShipmentId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "NewOwner",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "OldOwner",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "Price",
+        "type": "uint256"
+      }
+    ],
+    "name": "ShipmentPaidAndTransferred",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "ShipmentId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "CreatedBy",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "ShipmentHash",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "Price",
+        "type": "uint256"
+      }
+    ],
+    "name": "ShipmentRecorded",
+    "type": "event"
+  },
+  {
+    "stateMutability": "payable",
+    "type": "fallback"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "participant",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "roleInt",
+        "type": "uint256"
+      }
+    ],
+    "name": "assignSupplyChainRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getBalance",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "participant",
+        "type": "address"
+      }
+    ],
+    "name": "getParticipantRole",
+    "outputs": [
+      {
+        "internalType": "enum SupplyChain.SupplyChainRole",
+        "name": "",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "shipmentId",
+        "type": "uint256"
+      }
+    ],
+    "name": "getShipment",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "Id",
+            "type": "uint256"
+          },
+          {
+            "internalType": "string",
+            "name": "ShipmentHash",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "Price",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "CreatedBy",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "CurrentOwner",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "PreviousOwner",
+            "type": "address"
+          },
+          {
+            "internalType": "enum SupplyChain.SupplyChainRole",
+            "name": "CurrentOwnerRole",
+            "type": "uint8"
+          },
+          {
+            "internalType": "bool",
+            "name": "IsPaid",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "Exists",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "InTransit",
+            "type": "bool"
+          },
+          {
+            "internalType": "address",
+            "name": "CurrentTransporter",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "Recipient",
+            "type": "address"
+          }
+        ],
+        "internalType": "struct SupplyChain.Shipment",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getShipmentCounter",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "shipmentId",
+        "type": "uint256"
+      }
+    ],
+    "name": "getShipmentHash",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "shipmentId",
+        "type": "uint256"
+      }
+    ],
+    "name": "getShipmentPrice",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "shipmentId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "transporter",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "receiver",
+        "type": "address"
+      }
+    ],
+    "name": "giveTransporter",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "shipmentId",
+        "type": "uint256"
+      }
+    ],
+    "name": "isInTransit",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "shipmentId",
+        "type": "uint256"
+      }
+    ],
+    "name": "payForShipment",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "shipmentHash",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "price",
+        "type": "uint256"
+      }
+    ],
+    "name": "recordShipment",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "withdraw",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "stateMutability": "payable",
+    "type": "receive"
+  }
+]
